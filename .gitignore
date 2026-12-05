@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Secrets - never commit
+.env
+
+# Personal data and generated output
+data/
+z.txt
+
+# Editor / tool local settings
+.claude/
+.vscode/
