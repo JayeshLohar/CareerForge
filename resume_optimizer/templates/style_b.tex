@@ -1,0 +1,162 @@
+% Resume — Jayesh Gadilohar | Style B: modern, navy accent
+% Compile: pdflatex. Double-brace slots are filled by the resume renderer.
+
+\documentclass[10pt,a4paper]{article}
+
+% ---------- FONTS ----------
+\usepackage{lmodern}                    % Latin Modern fonts (T1-safe replacement for default CM)
+\usepackage[T1]{fontenc}                % 8-bit font encoding: real accents, correct copy-paste
+\usepackage[utf8]{inputenc}             % lets the .tex source itself be UTF-8
+\usepackage[scaled=0.92]{helvet}        % Helvetica clone; scaled=0.92 shrinks its large x-height
+\renewcommand{\familydefault}{\sfdefault} % make sans-serif the document-wide default family
+
+% ---------- PAGE & PACKAGES ----------
+\usepackage[left=0.6cm, right=0.6cm, top=0.6cm, bottom=0.6cm]{geometry} % page margins
+\usepackage[dvipsnames]{xcolor}         % colour support + a set of named colours
+\usepackage{enumitem}                   % control list spacing and bullet labels
+\usepackage{ragged2e}                   % \RaggedRight: unjustified text with good line breaks
+\usepackage[none]{hyphenat}             % turn hyphenation off completely
+\usepackage{hyperref}                   % clickable links + PDF metadata; load last
+
+\definecolor{MyBlue}{RGB}{0, 35, 75}    % \definecolor{name}{model}{values}
+\definecolor{DividerGray}{gray}{0.6}    % gray model: 0 = black, 1 = white
+
+\hypersetup{
+    colorlinks=true,                    % colour the link text instead of drawing a box
+    urlcolor=MyBlue,                    % \href colour
+    linkcolor=MyBlue,                   % internal reference colour
+    pdftitle={Jayesh Gadilohar - Resume},  % PDF metadata
+    pdfauthor={Jayesh Gadilohar}
+}
+
+% ---------- SECTION HEADINGS ----------
+% Custom heading: centred title with a rule reaching out to each margin.
+% #1 is the argument passed in, e.g. \sectiondivider{Skills}
+\newcommand{\sectiondivider}[1]{%
+  \par\vspace{8pt}%                     % \par ends the paragraph, then add space above
+  \noindent                             % suppress indentation on this line
+  \begingroup                           % open a group so \centering stays local
+  \centering
+  \settowidth{\dimen0}{{\large\textbf{#1}}}%  measure the title into scratch register \dimen0
+  \def\halfline{\dimexpr0.5\linewidth - 0.5\dimen0 - 1em\relax}%  \dimexpr = length arithmetic
+  \textcolor{DividerGray}{\rule[0.5ex]{\halfline}{0.4pt}}%  \rule[lift]{width}{thickness}
+  \hspace{0.8em}%                       % em = width of the current font size
+  \textcolor{MyBlue}{{\large\textbf{#1}}}%
+  \hspace{0.8em}%
+  \textcolor{DividerGray}{\rule[0.5ex]{\halfline}{0.4pt}}%
+  \par
+  \endgroup                             % close the group
+  \vspace{5pt}%                         % space below
+}
+
+% ---------- LIST SPACING ----------
+\setlist[itemize]{
+    itemsep=1pt,                        % space between items
+    parsep=0pt,                         % space between paragraphs inside an item
+    topsep=1pt,                         % space above and below the whole list
+    partopsep=0pt,                      % extra space when the list follows a blank line
+    leftmargin=16pt,                    % how far the list is indented
+    label=\small\textbullet,            % the bullet character
+    labelsep=4pt                        % gap between bullet and text
+}
+
+\newcommand{\sep}{\quad\textbar\quad}   % \newcommand defines a macro; \textbar prints "|"
+
+\begin{document}
+\pagestyle{empty}                       % no page numbers or headers
+\sloppy                                 % allow loose word spacing to avoid overfull lines
+\RaggedRight                            % switch off justification
+\setlength{\parindent}{0pt}             % no first-line paragraph indent
+
+% ---------- HEADER ----------
+\begin{center}
+  {\LARGE \textbf{\textcolor{MyBlue}{Jayesh Gadilohar}}}\\[6pt]  % \\[6pt] = break + 6pt
+
+  \small\textcolor{MyBlue}{
+    \href{mailto:jay.gadilohar@gmail.com}{jay.gadilohar@gmail.com}  % \href{target}{shown text}
+    \sep
+    +91 9359490712
+    \sep
+    \href{https://www.linkedin.com/in/jayesh-gadilohar-524669231/}{linkedin.com/in/jayesh-gadilohar}
+    \sep
+    \href{https://codeforces.com/profile/JayeshGadilohar}{codeforces.com/profile/JayeshGadilohar}
+  }
+\end{center}
+
+% ---------- SUMMARY ----------
+\sectiondivider{Professional Summary}
+
+{{SUMMARY}}
+
+% ---------- SKILLS ----------
+\sectiondivider{Skills}
+
+{{SKILLS}}
+
+% ---------- EXPERIENCE ----------
+\sectiondivider{Experience}
+
+\textbf{Pattern Technology} $|$ \textbf{Software Development Engineer}
+\hfill Jun 2023 -- Present                          % \hfill pushes the rest to the right margin
+
+\vspace{2pt}                                        % manual vertical space
+
+{{PATTERN_INTRO}}
+
+\vspace{4pt}
+
+\hspace{6pt}\textbf{{{BACKEND_HEADING}}}            % \hspace = horizontal space
+
+\begin{itemize}
+{{BACKEND_BULLETS}}
+\end{itemize}
+
+\vspace{3pt}
+
+\hspace{6pt}\textbf{{{DATA_HEADING}}}
+
+\begin{itemize}
+{{DATA_BULLETS}}
+\end{itemize}
+
+\vspace{5pt}
+
+\textbf{Barclays, Pune} $|$ \textbf{Software Engineer Intern}
+\hfill Jun 2022 -- Jul 2022
+
+\begin{itemize}
+{{BARCLAYS_BULLETS}}
+\end{itemize}
+
+% ---------- PROJECTS ----------
+\sectiondivider{Projects}
+
+\textbf{{{AI_PROJECT_HEADING}}}
+
+\begin{itemize}
+{{AI_BULLETS}}
+\end{itemize}
+
+\vspace{3pt}
+
+\textbf{{{PRICING_PROJECT_HEADING}}}
+
+\begin{itemize}
+{{PRICING_BULLETS}}
+\end{itemize}
+
+% ---------- EDUCATION ----------
+\sectiondivider{Education}
+
+\textbf{B.Tech in Computer Engineering $|$ COEP Technological University, Pune}
+\hfill CGPA: 8.64 \textbar\ 2023
+
+% BEGIN SCHOOL EDUCATION                % commented out by the renderer when the page overflows
+\textbf{XII (Maharashtra Board) $|$ A.S.C College, Chopda}
+\hfill 89.85\% \textbar\ 2019
+
+\textbf{X (Maharashtra Board) $|$ Pratap Vidya Mandir, Chopda}
+\hfill 97\% \textbar\ 2017
+% END SCHOOL EDUCATION
+
+\end{document}

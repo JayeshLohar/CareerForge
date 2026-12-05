@@ -1,0 +1,69 @@
+% Cover Letter — Jayesh Gadilohar
+% Compile: pdflatex. Double-brace slots are filled by the cover letter renderer.
+
+\documentclass[10pt,a4paper]{article}
+
+% ---------- FONTS ----------
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+% ---------- PAGE & PACKAGES ----------
+\usepackage[left=1.6cm, right=1.6cm, top=1.2cm, bottom=1.2cm]{geometry}
+\usepackage{ragged2e}
+\usepackage[none]{hyphenat}
+\usepackage{parskip}                    % blank line between paragraphs, no indent
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    urlcolor=black,
+    linkcolor=black,
+    pdftitle={Jayesh Gadilohar - Cover Letter},
+    pdfauthor={Jayesh Gadilohar}
+}
+
+\newcommand{\sep}{\quad\textbar\quad}
+
+\begin{document}
+\pagestyle{empty}
+\sloppy
+\RaggedRight
+
+% ---------- HEADER ----------
+\begin{center}
+  {\LARGE \textbf{Jayesh Gadilohar}}\\[6pt]
+
+  \small
+  \href{mailto:jay.gadilohar@gmail.com}{jay.gadilohar@gmail.com}
+  \sep
+  +91 9359490712
+  \sep
+  \href{https://www.linkedin.com/in/jayesh-gadilohar-524669231/}{linkedin.com/in/jayesh-gadilohar}
+\end{center}
+
+\vspace{10pt}
+
+\hrule
+
+\vspace{14pt}
+
+% ---------- ADDRESS BLOCK ----------
+\textbf{{{COMPANY_NAME}}}\\
+Re: {{JOB_TITLE}}
+
+\vspace{10pt}
+
+% ---------- BODY ----------
+{{GREETING}}
+
+{{PARAGRAPHS}}
+
+\vspace{6pt}
+
+{{CLOSING}}\\
+Jayesh Gadilohar
+
+\end{document}
